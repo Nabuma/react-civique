@@ -1,0 +1,4 @@
+export const primaryButton = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#263e82] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#1b306c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#263e82] disabled:cursor-not-allowed disabled:opacity-50'
+export const secondaryButton = 'rounded-xl border border-[#dce3ee] px-6 py-3.5 text-sm font-bold text-[#3454a3] hover:bg-[#f4f6fb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263e82]'
+export const backButton = 'inline-flex items-center gap-2 text-sm font-semibold text-[#66789b] hover:text-[#263e82]'
+export const choiceCard = 'rounded-2xl border border-[#e4e9f1] bg-white text-left transition hover:border-[#9baed6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#263e82]'
