@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { calculateScore, percentage } from '../themeResults.js'
 import { primaryButton, secondaryButton } from '../ui.js'
 import Correction from './Correction.jsx'
+import Ko from './Ko.jsx'
 
 function Stat({ label, value }) {
   return (
@@ -42,7 +43,7 @@ function Results({ session, answers, onRestart, onHome }) {
           <div className="mt-5 space-y-4">
             {session.questions.map((question, index) => (
               <article key={question.id} className="rounded-2xl border border-[#e4e9f1] bg-white p-5 sm:p-6">
-                <h3 className="mb-4 font-bold">{index + 1}. {question.question}</h3>
+                <h3 className="mb-4 font-bold">{index + 1}. {question.question}<Ko size="text-sm" className="font-normal">{question.ko?.question}</Ko></h3>
                 <Correction question={question} selectedId={answers[index]} />
               </article>
             ))}
@@ -51,7 +52,7 @@ function Results({ session, answers, onRestart, onHome }) {
       ) : (
         <section className="mt-10">
           <h2 className="font-display text-2xl">Correction de la dernière question</h2>
-          <p className="mb-4 mt-4 font-bold">{lastQuestion.question}</p>
+          <p className="mb-4 mt-4 font-bold">{lastQuestion.question}<Ko size="text-sm" className="font-normal">{lastQuestion.ko?.question}</Ko></p>
           <Correction question={lastQuestion} selectedId={answers[total - 1]} />
         </section>
       )}

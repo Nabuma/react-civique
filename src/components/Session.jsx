@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { backButton, primaryButton } from '../ui.js'
 import Correction from './Correction.jsx'
+import Ko from './Ko.jsx'
 
 function AnswerOption({ answer, selected, validated, onSelect }) {
   const style = validated && answer.correcte
@@ -15,7 +16,10 @@ function AnswerOption({ answer, selected, validated, onSelect }) {
   return (
     <label className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-6 text-[#34415b] ${style} ${validated ? 'cursor-default' : 'cursor-pointer hover:border-[#aabbdc]'}`}>
       <input type="radio" name="answer" value={answer.id} checked={selected} onChange={() => onSelect(answer.id)} className="mt-1 h-4 w-4 shrink-0 accent-[#3454a3]" />
-      <span><strong className="mr-2">{answer.id}.</strong>{answer.texte}</span>
+      <span>
+        <strong className="mr-2">{answer.id}.</strong>{answer.texte}
+        <Ko className="mt-0.5 text-[#788397]">{answer.ko?.texte}</Ko>
+      </span>
       {validated && answer.correcte && <span className="ml-auto shrink-0 font-bold text-[#48775c]">Bonne réponse</span>}
     </label>
   )
@@ -63,7 +67,10 @@ function Session({ session, onQuit, onFinish }) {
         <progress className="mt-3 h-2 w-full overflow-hidden rounded-full accent-[#3454a3]" value={index + (validated ? 1 : 0)} max={session.questions.length} aria-label="Progression de la série" />
         <form onSubmit={submit} className="mt-8">
           <fieldset disabled={validated}>
-            <legend ref={legendRef} tabIndex={-1} className="font-display text-2xl leading-snug text-[#172446] outline-none sm:text-3xl">{question.question}</legend>
+            <legend ref={legendRef} tabIndex={-1} className="font-display text-2xl leading-snug text-[#172446] outline-none sm:text-3xl">
+              {question.question}
+              <Ko size="text-base" className="mt-2 font-sans font-normal text-[#647086]">{question.ko?.question}</Ko>
+            </legend>
             <div className="mt-6 space-y-3">
               {question.reponses.map((answer) => (
                 <AnswerOption key={answer.id} answer={answer} selected={selectedId === answer.id} validated={validated} onSelect={setSelectedId} />

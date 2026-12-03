@@ -29,3 +29,5 @@ La simulation est un outil d'entraînement indépendant, sans durée limite ni s
 Le dernier résultat de chaque thème terminé est enregistré dans le stockage local du navigateur. Le bilan global additionne les bonnes et mauvaises réponses de ces derniers résultats, et calcule le pourcentage sur leur nombre total de questions. Les simulations ne modifient pas ce suivi. Les résultats restent propres au navigateur et peuvent être effacés avec ses données de site.
 
 Les questions proviennent du ministère de l'Intérieur ; les réponses suggérées sont attribuées à [leqcmcivique.fr](https://leqcmcivique.fr). Le fichier indique que les choix et explications ont été générés avec une IA, sont non officiels et ne sont pas intégralement vérifiés. Consulter ses métadonnées pour les informations de source et de licence.
+
+Les questions, options et explications sont aussi affichées en coréen, en plus petit sous le français (`src/datas/qcm-civique-ko.json`, indexé par id de question). Cette traduction est générée par IA et n'a pas été vérifiée par un locuteur natif.

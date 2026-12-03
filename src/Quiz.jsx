@@ -51,7 +51,7 @@ function Quiz({ questionnaire }) {
         />
       )}
       <footer className="mt-12 border-t border-[#e4e9f1] pt-6 text-xs leading-5 text-[#788397]">
-        Questions issues du ministère de l’Intérieur. Réponses suggérées par <a className="underline underline-offset-2" href={questionnaire.metadata.site_web} target="_blank" rel="noreferrer">leqcmcivique.fr</a> ; choix et explications générés avec une IA, non officiels et non intégralement vérifiés. Cette simulation est un outil d’entraînement indépendant.
+        Questions issues du ministère de l’Intérieur. Réponses suggérées par <a className="underline underline-offset-2" href={questionnaire.metadata.site_web} target="_blank" rel="noreferrer">leqcmcivique.fr</a> ; choix et explications générés avec une IA, non officiels et non intégralement vérifiés. Traduction coréenne générée par IA, non vérifiée. Cette simulation est un outil d’entraînement indépendant.
       </footer>
     </>
   )
